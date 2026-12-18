@@ -1,9 +1,12 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Игорь Шумков</title>
+    <meta name="description" content="Личный сайт Игоря Шумкова — будущего актёра театра и кино, студента ЕГТИ.">
+    <meta name="theme-color" content="#cc0000">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎭%3C/text%3E%3C/svg%3E">
 <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
@@ -21,7 +24,11 @@
             --placeholder-bg: #f0e0e0;
             --placeholder-text: #aa7a7a;
             --nav-hover: #ffebeb;
-            transition: background-color 0.4s ease, color 0.4s ease;
+            --glow: rgba(204, 0, 0, 0.25);
+            --fx1: rgba(204,0,0,.7);
+            --fx2: rgba(255,255,255,.9);
+            --bg-grad: none;
+            --logo-emoji: '';
         }
         body.dark {
             --bg-primary: #0d0a0a;
@@ -39,20 +46,27 @@
             --placeholder-text: #805a5a;
             --nav-hover: #2a1515;
         }
-        html { scroll-behavior: smooth; }
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
+        img { max-width: 100%; display: block; }
+        .cover-img { width: 100%; height: 100%; object-fit: cover; }
+        a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
         body {
             font-family: 'Segoe UI', Arial, sans-serif;
             background-color: var(--bg-primary);
             color: var(--text-primary);
             line-height: 1.7;
-            min-height: 100vh;
+            min-height: 100vh; min-height: 100dvh;
+            display: flex; flex-direction: column;
+            overflow-x: clip;
+            background-image: var(--bg-grad); background-repeat: no-repeat; background-size: 100% 480px;
+            transition: background-color 0.4s ease, color 0.4s ease;
         }
         .theme-toggle {
-            position: fixed; top: 20px; right: 20px; z-index: 1001;
-            width: 48px; height: 48px; border-radius: 50%;
+            flex-shrink: 0;
+            width: 40px; height: 40px; border-radius: 50%;
             border: 2px solid var(--accent);
             background: var(--card-bg); color: var(--accent);
-            font-size: 20px; cursor: pointer;
+            font-size: 18px; cursor: pointer; line-height: 1; padding: 0;
             display: flex; align-items: center; justify-content: center;
             transition: all 0.3s ease; box-shadow: 0 2px 12px var(--shadow);
         }
@@ -61,15 +75,18 @@
             transform: scale(1.1) rotate(20deg);
         }
         header {
-            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-            background: var(--header-bg); backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border); padding: 0 20px;
+            position: sticky; top: 0; z-index: 1000;
+            background: var(--header-bg);
+            -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 20px; padding-top: env(safe-area-inset-top, 0px);
         }
         .header-inner {
             max-width: 1100px; margin: 0 auto;
             display: flex; align-items: center;
-            justify-content: space-between; height: 64px;
+            justify-content: space-between; height: 64px; gap: 12px;
         }
+        .header-actions { display: flex; align-items: center; gap: 8px; }
         .logo { font-size: 22px; font-weight: 700; color: var(--accent); text-decoration: none; }
         .logo span { color: var(--text-primary); }
         nav { display: flex; gap: 4px; }
@@ -85,8 +102,8 @@
             transform: translateX(-50%); width: 20px; height: 3px;
             background: var(--accent); border-radius: 2px;
         }
-        .menu-btn { display: none; background: none; border: none; color: var(--text-primary); font-size: 28px; cursor: pointer; padding: 4px; }
-        main { max-width: 1100px; margin: 0 auto; padding: 84px 20px 40px; }
+        .menu-btn { display: none; background: none; border: none; color: var(--text-primary); font-size: 28px; cursor: pointer; width: 40px; height: 40px; line-height: 1; }
+        main { flex: 1 0 auto; width: 100%; max-width: 1100px; margin: 0 auto; padding: 40px 20px 40px; }
         .section { display: none; animation: fadeUp 0.5s ease; }
         .section.active { display: block; }
         @keyframes fadeUp {
@@ -95,12 +112,13 @@
         }
         .hero { display: flex; align-items: center; gap: 48px; margin-bottom: 48px; flex-wrap: wrap; }
         .hero-photo { flex-shrink: 0; width: 280px; height: 280px; border-radius: 50%; overflow: hidden; border: 4px solid var(--accent); box-shadow: 0 8px 30px var(--shadow); transition: all 0.4s ease; }
-        .hero-photo:hover { transform: scale(1.03) rotate(-2deg); box-shadow: 0 12px 40px rgba(204,0,0,0.25); }
+        .hero-photo:hover { transform: scale(1.03) rotate(-2deg); box-shadow: 0 12px 40px var(--glow); }
         .hero-photo .placeholder { width: 100%; height: 100%; background: var(--placeholder-bg); display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--placeholder-text); font-size: 14px; text-align: center; padding: 20px; }
         .hero-photo .placeholder .icon { font-size: 56px; margin-bottom: 8px; opacity: 0.6; }
         .hero-text h1 { font-size: 42px; font-weight: 800; margin-bottom: 8px; color: var(--text-primary); }
         .hero-text h1 span { color: var(--accent); }
         .hero-text .subtitle { font-size: 18px; color: var(--accent); font-weight: 500; margin-bottom: 16px; }
+        .hero-text { min-width: 0; flex: 1 1 320px; }
         .hero-text p { color: var(--text-secondary); max-width: 520px; font-size: 16px; }
         .age-counter { display: inline-block; background: var(--accent-light); color: var(--accent); padding: 4px 14px; border-radius: 20px; font-size: 14px; font-weight: 600; margin-top: 12px; }
         .bio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
@@ -111,7 +129,7 @@
         .timeline { position: relative; padding-left: 32px; margin-top: 32px; }
         .timeline::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 3px; background: var(--accent); border-radius: 2px; }
         .timeline-item { position: relative; margin-bottom: 32px; padding-left: 20px; }
-        .timeline-item::before { content: ''; position: absolute; left: -26px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg-primary); transition: transform 0.3s ease; }
+        .timeline-item::before { content: ''; position: absolute; left: -30px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg-primary); transition: transform 0.3s ease; }
         .timeline-item:hover::before { transform: scale(1.4); }
         .timeline-item .year { font-size: 13px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; }
         .timeline-item h3 { font-size: 18px; margin: 4px 0 6px; }
@@ -134,12 +152,18 @@
         .section-title { font-size: 32px; font-weight: 700; margin-bottom: 8px; color: var(--text-primary); }
         .section-title span { color: var(--accent); }
         .section-desc { color: var(--text-secondary); font-size: 16px; margin-bottom: 32px; }
+        @media (hover: none) { .gallery-item .label { opacity: 1; } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
         footer { text-align: center; padding: 32px 20px; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 13px; margin-top: 48px; }
         footer .heart { color: var(--accent); }
+        .logo::before { content: var(--logo-emoji); margin-right: 4px; }
+        main { position: relative; }
         @media (max-width: 768px) {
             .menu-btn { display: block; }
-            nav { position: fixed; top: 64px; left: 0; right: 0; background: var(--header-bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); flex-direction: column; padding: 12px 20px; gap: 4px; transform: translateY(-120%); opacity: 0; transition: all 0.4s ease; pointer-events: none; }
-            nav.open { transform: translateY(0); opacity: 1; pointer-events: all; }
+            nav { z-index: 2; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg-primary); border-bottom: 1px solid var(--border); box-shadow: 0 12px 24px var(--shadow); flex-direction: column; padding: 12px 20px; gap: 4px; transform: translateY(-8px); opacity: 0; visibility: hidden; transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s; }
+            nav.open { transform: translateY(0); opacity: 1; visibility: visible; }
+            nav a { padding: 12px 16px; font-size: 16px; }
+            main { padding-top: 28px; }
             nav a.active::after { display: none; }
             .hero { flex-direction: column; text-align: center; gap: 24px; }
             .hero-photo { width: 200px; height: 200px; }
@@ -148,34 +172,129 @@
             .gallery { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
         }
         @media (max-width: 480px) {
+            .logo { font-size: 19px; }
             .hero-photo { width: 160px; height: 160px; }
             .hero-text h1 { font-size: 26px; }
             .section-title { font-size: 26px; }
-            .people-grid { grid-template-columns: 1fr 1fr; }
+            .people-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+            .gallery { gap: 12px; }
+            .timeline-item { padding-left: 12px; }
         }
+
+        /* ===== СЕЗОННЫЕ ТЕМЫ ===== */
+        #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+        .season-banner { text-align: center; margin: 0 auto 28px; padding: 8px 18px; max-width: max-content; background: var(--accent-light); color: var(--accent); border: 1px dashed var(--border); border-radius: 999px; font-weight: 600; font-size: 15px; }
+        .season-pick { margin-bottom: 10px; }
+        .season-pick select { font: inherit; font-size: 14px; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--card-bg); color: var(--text-primary); cursor: pointer; }
+
+        /* Новый год */
+        body[data-season="newyear"] { --logo-emoji: "🎄"; --bg-primary:#f3f8ff; --bg-secondary:#e6f0fb; --accent:#c8102e; --accent-dark:#9c0b23; --accent-light:#ffe9ec; --border:#c3d7ea; --header-bg:rgba(243,248,255,.92); --placeholder-bg:#e3edf8; --placeholder-text:#7a93ad; --nav-hover:#ffe9ec; --glow:rgba(200,16,46,.3); --fx1:rgba(100,150,220,.85); --fx2:rgba(255,255,255,1); --bg-grad:linear-gradient(180deg,#dbeafe 0,rgba(219,234,254,0) 420px); }
+        body.dark[data-season="newyear"] { --bg-primary:#08111f; --bg-secondary:#0e1b2e; --accent:#ff4d5e; --accent-dark:#d12a3b; --accent-light:#2a1620; --border:#1f3a5a; --card-bg:#0e1b2e; --header-bg:rgba(8,17,31,.92); --placeholder-bg:#14253b; --placeholder-text:#6a86a6; --nav-hover:#2a1620; --glow:rgba(255,77,94,.35); --fx1:rgba(255,255,255,.92); --fx2:rgba(170,210,255,.9); --bg-grad:linear-gradient(180deg,#0f2742 0,rgba(15,39,66,0) 420px); }
+        body[data-season="newyear"] header::after {
+            content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 24px; pointer-events: none;
+            background:
+                radial-gradient(circle at 12px 10px, #ff4d5e 0 4px, transparent 5px) 0 0 / 120px 24px repeat-x,
+                radial-gradient(circle at 42px 14px, #ffd43b 0 4px, transparent 5px) 0 0 / 120px 24px repeat-x,
+                radial-gradient(circle at 72px 10px, #4dd4ff 0 4px, transparent 5px) 0 0 / 120px 24px repeat-x,
+                radial-gradient(circle at 102px 14px, #69db7c 0 4px, transparent 5px) 0 0 / 120px 24px repeat-x,
+                linear-gradient(var(--border), var(--border)) 0 4px / 100% 1px no-repeat;
+            filter: drop-shadow(0 0 4px rgba(255,255,255,.7));
+            animation: bulbs 1.4s steps(1) infinite;
+        }
+        @keyframes bulbs { 0% { filter: drop-shadow(0 0 4px rgba(255,255,255,.7)); } 50% { filter: hue-rotate(120deg) drop-shadow(0 0 6px rgba(255,255,255,.9)); } }
+
+        /* Зима */
+        body[data-season="winter"] { --logo-emoji: "❄️"; --bg-primary:#f5f9ff; --bg-secondary:#e8f1fb; --accent:#1c6fd6; --accent-dark:#1457a8; --accent-light:#e3efff; --border:#c3d7ea; --header-bg:rgba(245,249,255,.92); --placeholder-bg:#e3edf8; --placeholder-text:#7a93ad; --nav-hover:#e3efff; --glow:rgba(28,111,214,.3); --fx1:rgba(100,150,220,.85); --fx2:rgba(255,255,255,1); --bg-grad:linear-gradient(180deg,#e0ecfb 0,rgba(224,236,251,0) 420px); }
+        body.dark[data-season="winter"] { --bg-primary:#07121f; --bg-secondary:#0d1c2f; --accent:#5aa9ff; --accent-dark:#2f86e0; --accent-light:#12233a; --border:#1f3a5a; --card-bg:#0d1c2f; --header-bg:rgba(7,18,31,.92); --placeholder-bg:#14253b; --placeholder-text:#6a86a6; --nav-hover:#12233a; --glow:rgba(90,169,255,.35); --fx1:rgba(255,255,255,.92); --fx2:rgba(170,210,255,.9); --bg-grad:linear-gradient(180deg,#0f2742 0,rgba(15,39,66,0) 420px); }
+
+        /* Весна */
+        body[data-season="spring"] { --logo-emoji: "🌷"; --bg-primary:#fffafc; --bg-secondary:#fdeef4; --accent:#d6336c; --accent-dark:#a61e4d; --accent-light:#ffe3ee; --border:#f3c6d8; --header-bg:rgba(255,250,252,.93); --placeholder-bg:#fbe3ec; --placeholder-text:#c08aa0; --nav-hover:#ffe3ee; --glow:rgba(214,51,108,.28); --fx1:rgba(255,150,185,.9); --fx2:rgba(255,205,220,.95); --bg-grad:linear-gradient(180deg,#e6f7e0 0,rgba(230,247,224,0) 420px); }
+        body.dark[data-season="spring"] { --bg-primary:#120b0f; --bg-secondary:#1d1218; --accent:#ff6b9a; --accent-dark:#d6336c; --accent-light:#2b1520; --border:#3d2230; --card-bg:#1d1218; --header-bg:rgba(18,11,15,.93); --placeholder-bg:#2b1822; --placeholder-text:#a06a80; --nav-hover:#2b1520; --glow:rgba(255,107,154,.32); --fx1:rgba(255,150,185,.88); --fx2:rgba(255,215,228,.88); --bg-grad:linear-gradient(180deg,#1b2a1b 0,rgba(27,42,27,0) 420px); }
+
+        /* Лето */
+        body[data-season="summer"] { --logo-emoji: "☀️"; --bg-primary:#fffdf4; --bg-secondary:#fff4cc; --accent:#e8590c; --accent-dark:#b84508; --accent-light:#fff0d6; --border:#f2d98f; --header-bg:rgba(255,253,244,.93); --placeholder-bg:#fdeec0; --placeholder-text:#b8963f; --nav-hover:#fff0d6; --glow:rgba(245,159,0,.35); --fx1:rgba(255,185,30,.95); --fx2:rgba(255,230,110,.95); --bg-grad:linear-gradient(180deg,#d6f1ff 0,rgba(214,241,255,0) 420px); }
+        body.dark[data-season="summer"] { --bg-primary:#0b1220; --bg-secondary:#111c30; --accent:#ffa94d; --accent-dark:#f08c00; --accent-light:#2b2210; --border:#2a3a55; --card-bg:#111c30; --header-bg:rgba(11,18,32,.93); --placeholder-bg:#1b2a44; --placeholder-text:#7f93b3; --nav-hover:#2b2210; --glow:rgba(255,169,77,.35); --fx1:rgba(255,214,102,.95); --fx2:rgba(255,240,170,.95); --bg-grad:linear-gradient(180deg,#14304f 0,rgba(20,48,79,0) 420px); }
+        body[data-season="summer"]::before { content: ''; position: fixed; top: -140px; right: -140px; width: 380px; height: 380px; border-radius: 50%; pointer-events: none; z-index: 0; background: radial-gradient(circle, rgba(255,200,40,.6) 0, rgba(255,200,40,.2) 35%, rgba(255,200,40,0) 68%); animation: sunPulse 6s ease-in-out infinite; }
+        body.dark[data-season="summer"]::before { background: radial-gradient(circle, rgba(255,230,160,.35) 0, rgba(255,230,160,.1) 35%, rgba(255,230,160,0) 68%); }
+        @keyframes sunPulse { 0%, 100% { transform: scale(1); opacity: .85; } 50% { transform: scale(1.12); opacity: 1; } }
+
+        /* Осень */
+        body[data-season="autumn"] { --logo-emoji: "🍁"; --bg-primary:#fffaf2; --bg-secondary:#fbeedd; --accent:#c2540a; --accent-dark:#8f3d06; --accent-light:#ffe9d2; --border:#e8cfae; --header-bg:rgba(255,250,242,.93); --placeholder-bg:#f6e2c9; --placeholder-text:#b58b5e; --nav-hover:#ffe9d2; --glow:rgba(194,84,10,.3); --fx1:#d9480f; --fx2:#f08c00; --bg-grad:linear-gradient(180deg,#fde7c7 0,rgba(253,231,199,0) 420px); }
+        body.dark[data-season="autumn"] { --bg-primary:#130e09; --bg-secondary:#1e150d; --accent:#ff8a3d; --accent-dark:#d9480f; --accent-light:#2d1a0e; --border:#44301d; --card-bg:#1e150d; --header-bg:rgba(19,14,9,.93); --placeholder-bg:#2c1d11; --placeholder-text:#a07852; --nav-hover:#2d1a0e; --glow:rgba(255,138,61,.35); --fx1:#ff8a3d; --fx2:#ffc078; --bg-grad:linear-gradient(180deg,#2a1a0c 0,rgba(42,26,12,0) 420px); }
+
+        /* Хэллоуин — всегда тёмный и страшный */
+        body[data-season="halloween"], body.dark[data-season="halloween"] { --logo-emoji: "🎃"; --bg-primary:#0a0610; --bg-secondary:#150b1f; --text-primary:#f3e8ff; --text-secondary:#b9a3d1; --accent:#ff7a00; --accent-dark:#cc5f00; --accent-light:#2a1436; --border:#3d2356; --card-bg:#150b1f; --shadow:rgba(0,0,0,.6); --header-bg:rgba(10,6,16,.93); --placeholder-bg:#1f1230; --placeholder-text:#8a6aa8; --nav-hover:#2a1436; --glow:rgba(255,122,0,.45); --fx1:#ff7a00; --fx2:#9d4edd; --bg-grad:linear-gradient(180deg,#2a0f3d 0,rgba(42,15,61,0) 480px); }
+        body[data-season="halloween"]::before { content: ''; position: fixed; left: -10%; right: -10%; bottom: 0; height: 45vh; pointer-events: none; z-index: 4; background: radial-gradient(ellipse at 20% 100%, rgba(157,78,221,.28), transparent 60%), radial-gradient(ellipse at 80% 100%, rgba(255,122,0,.18), transparent 55%); animation: fogDrift 14s ease-in-out infinite alternate; }
+        body[data-season="halloween"]::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 4; background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.6) 100%); }
+        @keyframes fogDrift { from { transform: translateX(-4%); } to { transform: translateX(4%); } }
+        body[data-season="halloween"] .section-title, body[data-season="halloween"] .hero-text h1, body[data-season="halloween"] .logo { font-family: Georgia, 'Times New Roman', serif; letter-spacing: .5px; }
+        body[data-season="halloween"] .hero-text h1 span, body[data-season="halloween"] .section-title span { text-shadow: 0 0 14px var(--accent); animation: flicker 3.2s infinite; }
+        @keyframes flicker { 0%, 18%, 22%, 62%, 66%, 100% { opacity: 1; } 20%, 64% { opacity: .35; } 21% { opacity: .8; } 65% { opacity: .6; } }
+        body[data-season="halloween"] .bio-card:hover, body[data-season="halloween"] .person-card:hover, body[data-season="halloween"] .gallery-item:hover { box-shadow: 0 0 28px var(--glow); }
+
+        /* ===== ПОСТЫ ИЗ ВК ===== */
+        .vk-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin-top: 56px; }
+        .vk-head a { color: var(--accent); font-weight: 600; text-decoration: none; font-size: 15px; }
+        .vk-head a:hover { text-decoration: underline; }
+        .vk-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; margin-top: 8px; align-items: start; }
+        .vk-post { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: 0 2px 12px var(--shadow); transition: all 0.3s ease; display: flex; flex-direction: column; min-width: 0; }
+        .vk-post:hover { border-color: var(--accent); transform: translateY(-3px); }
+        .vk-imgs { display: grid; gap: 2px; background: var(--border); }
+        .vk-imgs.n1 { grid-template-columns: 1fr; }
+        .vk-imgs.n2, .vk-imgs.n4 { grid-template-columns: 1fr 1fr; }
+        .vk-imgs.n3 { grid-template-columns: 1fr 1fr; }
+        .vk-imgs.n3 img:first-child { grid-column: 1 / -1; }
+        .vk-imgs img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; background: var(--placeholder-bg); }
+        .vk-imgs.n1 img { aspect-ratio: 16 / 10; }
+        .vk-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; }
+        .vk-meta { font-size: 13px; color: var(--text-secondary); display: flex; gap: 8px; flex-wrap: wrap; }
+        .vk-meta .tag { color: var(--accent); font-weight: 600; }
+        .vk-text { font-size: 15px; color: var(--text-primary); overflow-wrap: anywhere; word-break: break-word; }
+        .vk-text.clamp { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+        .vk-text a { color: var(--accent); }
+        .vk-more { align-self: flex-start; background: none; border: none; color: var(--accent); font-weight: 600; cursor: pointer; font-size: 14px; padding: 0; }
+        .vk-open { margin-top: auto; color: var(--accent); font-weight: 600; font-size: 14px; text-decoration: none; }
+        .vk-open:hover { text-decoration: underline; }
+        .vk-empty { color: var(--text-secondary); padding: 24px; border: 1px dashed var(--border); border-radius: 16px; text-align: center; margin-top: 8px; }
+        .vk-updated { font-size: 12px; color: var(--text-secondary); margin-top: 16px; text-align: right; }
+        @media (max-width: 480px) { .vk-list { grid-template-columns: 1fr; } }
+
+        /* ===== ИГРА ===== */
+        .game-wrap { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 12px; box-shadow: 0 2px 12px var(--shadow); }
+        #gameCanvas { display: block; width: 100%; height: auto; border-radius: 12px; touch-action: manipulation; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+        .game-controls { display: none; gap: 12px; margin-top: 12px; }
+        .game-controls button { flex: 1; padding: 16px; font-size: 18px; font-weight: 700; border-radius: 12px; border: 2px solid var(--accent); background: var(--accent-light); color: var(--accent); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+        .game-controls button:active { background: var(--accent); color: var(--bg-primary); }
+        .game-hint { color: var(--text-secondary); font-size: 14px; margin-top: 12px; text-align: center; }
+        @media (hover: none) { .game-controls { display: flex; } }
     </style>
 </head>
 <body>
-    <button class="theme-toggle" id="themeToggle" aria-label="Тема">🌙</button>
+    <canvas id="fx" aria-hidden="true"></canvas>
     <header>
         <div class="header-inner">
-            <a href="#" class="logo">Игорь<span>Шумков</span></a>
-            <button class="menu-btn" id="menuBtn" aria-label="Меню">☰</button>
+            <a href="#bio" class="logo" data-section="bio">Игорь<span>Шумков</span></a>
             <nav id="nav">
                 <a href="#bio" class="active" data-section="bio">Биография</a>
                 <a href="#career" data-section="career">Карьера</a>
                 <a href="#friends" data-section="friends">Друзья</a>
                 <a href="#family" data-section="family">Семья</a>
                 <a href="#photos" data-section="photos">Фото</a>
+                <a href="#game" data-section="game">Игра</a>
             </nav>
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Сменить тему">🌙</button>
+                <button class="menu-btn" id="menuBtn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav">☰</button>
+            </div>
         </div>
     </header>
     <main>
+        <div class="season-banner" id="seasonBanner"></div>
         <!-- БИОГРАФИЯ -->
         <section id="bio" class="section active">
             <div class="hero">
                 <div class="hero-photo">
-                    <img src="photos/IMG-20191025.jpg" alt="Игорь Шумков" style="width:100%;height:100%;object-fit:cover;">
+                    <img src="photos/IMG-20191025.jpg" alt="Игорь Шумков" class="cover-img" decoding="async">
                 </div>
                 <div class="hero-text">
                     <h1>Игорь <span>Шумков</span></h1>
@@ -207,6 +326,13 @@
                     <p>Стать профессиональным актёром, играть в ведущих театрах страны и сниматься в кино. Мечтает создавать глубокие, запоминающиеся образы.</p>
                 </div>
             </div>
+            <div class="vk-head">
+                <h2 class="section-title" style="margin-bottom:0;">Новости <span>из ВК</span></h2>
+                <a href="https://vk.ru/honoredartist" target="_blank" rel="noopener noreferrer">Открыть страницу ВКонтакте →</a>
+            </div>
+            <p class="section-desc" style="margin-bottom:20px;">Свежие записи со страницы — обновляются автоматически</p>
+            <div id="vkPosts" class="vk-list" aria-live="polite"></div>
+            <p class="vk-updated" id="vkUpdated"></p>
         </section>
 <!-- КАРЬЕРА -->
         <section id="career" class="section">
@@ -300,19 +426,19 @@
             <p class="section-desc">Моменты из жизни (фото появятся позже)</p>
             <div class="gallery">
                 <div class="gallery-item">
-                    <img src="photos/IMG-20191025.jpg" alt="Фото 1" style="width:100%;height:100%;object-fit:cover;">
+                    <img src="photos/IMG-20191025.jpg" alt="Фото 1" class="cover-img" loading="lazy" decoding="async">
                     <div class="label">Фото #1</div>
                 </div>
                 <div class="gallery-item">
-                    <img src="photos/IMG-20191118.jpg" alt="Фото 2" style="width:100%;height:100%;object-fit:cover;">
+                    <img src="photos/IMG-20191118.jpg" alt="Фото 2" class="cover-img" loading="lazy" decoding="async">
                     <div class="label">Фото #2</div>
                 </div>
                 <div class="gallery-item">
-                    <img src="photos/IMG-20200214.jpg" alt="Фото 3" style="width:100%;height:100%;object-fit:cover;">
+                    <img src="photos/IMG-20200214.jpg" alt="Фото 3" class="cover-img" loading="lazy" decoding="async">
                     <div class="label">Фото #3</div>
                 </div>
                 <div class="gallery-item">
-                    <img src="photos/IMG-20200310.jpg" alt="Фото 4" style="width:100%;height:100%;object-fit:cover;">
+                    <img src="photos/IMG-20200310.jpg" alt="Фото 4" class="cover-img" loading="lazy" decoding="async">
                     <div class="label">Фото #4</div>
                 </div>
                 <div class="gallery-item">
@@ -325,75 +451,543 @@
                 </div>
             </div>
         </section>
+        <!-- ИГРА -->
+        <section id="game" class="section">
+            <h2 class="section-title">Игра: <span>Беги, Игорь!</span></h2>
+            <p class="section-desc">Прыгай через препятствия и приседай под летающими. Пробел или ↑ — прыжок, ↓ — присесть. На телефоне — кнопки или тап по полю.</p>
+            <!-- Фото для игры кладите в папку game/: 1.jpg — герой, 2.jpg — кактус, 3.jpg — летающее препятствие -->
+            <div class="game-wrap">
+                <canvas id="gameCanvas" width="800" height="260" role="img" aria-label="Игра: бегущий герой, нужно прыгать через препятствия"></canvas>
+                <div class="game-controls">
+                    <button type="button" id="duckBtn">⬇ Присесть</button>
+                    <button type="button" id="jumpBtn">⬆ Прыжок</button>
+                </div>
+            </div>
+            <p class="game-hint">Чем дольше бежишь, тем быстрее становится. Побей свой рекорд!</p>
+        </section>
 </main>
     <footer>
+        <p class="season-pick"><label for="seasonSelect">Оформление сайта:</label> <select id="seasonSelect"><option value="auto">По дате (авто)</option><option value="newyear">🎄 Новый год</option><option value="winter">❄️ Зима</option><option value="spring">🌸 Весна</option><option value="summer">☀️ Лето</option><option value="autumn">🍁 Осень</option><option value="halloween">🎃 Хэллоуин</option></select></p>
         <p>Сделано caram6a с <span class="heart">♥</span> для Игоря Шумкова &bull; shumkovigor.ru</p>
         <p style="margin-top:4px; font-size:12px;">&copy; 2026 — Все права защищены</p>
     </footer>
     <script>
         (function() {
             'use strict';
-            const themeToggle = document.getElementById('themeToggle');
-            const savedTheme = localStorage.getItem('theme');
-            if (savedTheme === 'dark') {
-                document.body.classList.add('dark');
-                themeToggle.textContent = '☀️';
+            var body = document.body;
+            var themeToggle = document.getElementById('themeToggle');
+            var menuBtn = document.getElementById('menuBtn');
+            var nav = document.getElementById('nav');
+            var seasonSelect = document.getElementById('seasonSelect');
+            var banner = document.getElementById('seasonBanner');
+            var sections = document.querySelectorAll('.section');
+            var navLinks = document.querySelectorAll('nav a');
+            var sectionLinks = document.querySelectorAll('[data-section]');
+            var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var EMOJI_FONT = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+
+            function store(key, value) {
+                try { if (value === undefined) { return localStorage.getItem(key); } localStorage.setItem(key, value); } catch (e) { return null; }
+            }
+            function rand(a, b) { return a + Math.random() * (b - a); }
+            function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+            function cssVar(name) { return getComputedStyle(body).getPropertyValue(name).trim(); }
+            function plural(n, one, few, many) {
+                var a = n % 10, b = n % 100;
+                if (b >= 11 && b <= 14) { return many; }
+                return a === 1 ? one : (a >= 2 && a <= 4 ? few : many);
+            }
+
+            /* ================= ЭФФЕКТЫ СЕЗОНОВ ================= */
+            var fx = (function() {
+                var cv = document.getElementById('fx');
+                var ctx = cv.getContext('2d');
+                var W = 0, H = 0, dpr = 1, parts = [], stars = [], eyes = [];
+                var season = '', raf = 0, last = 0, time = 0, c1 = '#fff', c2 = '#fff';
+
+                function resize() {
+                    dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    W = window.innerWidth; H = window.innerHeight;
+                    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                }
+                var lastW = 0;
+                window.addEventListener('resize', function() {
+                    // на телефонах высота меняется при скролле (адресная строка) — перестраиваем только по ширине
+                    var w = window.innerWidth;
+                    resize();
+                    if (w !== lastW) { lastW = w; build(); }
+                });
+
+                function build() {
+                    parts = []; stars = []; eyes = [];
+                    var i, n;
+                    if (season === 'newyear' || season === 'winter') {
+                        n = Math.round(clamp(W / 16, 30, 90));
+                        for (i = 0; i < n; i++) { parts.push({ k: 'snow', x: rand(0, W), y: rand(0, H), r: rand(1.4, 4.2), ph: rand(0, 6.28), amp: rand(10, 35), c: i % 3 === 0 ? 2 : 1 }); }
+                        if (season === 'newyear') {
+                            for (i = 0; i < 26; i++) { stars.push({ x: rand(0, W), y: rand(0, H * 0.75), s: rand(9, 17), ph: rand(0, 6.28), sp: rand(1, 2.6) }); }
+                        }
+                    } else if (season === 'spring') {
+                        n = Math.round(clamp(W / 45, 14, 34));
+                        for (i = 0; i < n; i++) { parts.push({ k: 'petal', x: rand(0, W), y: rand(0, H), r: rand(6, 11), ph: rand(0, 6.28), rot: rand(0, 6.28), vr: rand(-2, 2), c: i % 2 + 1 }); }
+                    } else if (season === 'summer') {
+                        n = Math.round(clamp(W / 40, 16, 38));
+                        for (i = 0; i < n; i++) { parts.push({ k: 'pollen', x: rand(0, W), y: rand(0, H), r: rand(1.5, 3.5), ph: rand(0, 6.28), sp: rand(1, 2.4), c: i % 2 + 1 }); }
+                        for (i = 0; i < 5; i++) { parts.push({ k: 'bfly', x: rand(0, W), y: rand(60, H * 0.7), base: 0, s: rand(22, 30), vx: rand(35, 85), ph: rand(0, 6.28), amp: rand(25, 55) }); parts[parts.length - 1].base = parts[parts.length - 1].y; }
+                    } else if (season === 'autumn') {
+                        n = Math.round(clamp(W / 60, 10, 24));
+                        for (i = 0; i < n; i++) { parts.push({ k: 'leaf', x: rand(0, W), y: rand(0, H), s: rand(18, 30), ph: rand(0, 6.28), rot: rand(0, 6.28), vr: rand(-1.6, 1.6), e: i % 3 === 0 ? '🍂' : (i % 3 === 1 ? '🍁' : '🍃') }); }
+                    } else if (season === 'halloween') {
+                        for (i = 0; i < 7; i++) { var d = Math.random() < 0.5 ? -1 : 1; parts.push({ k: 'bat', x: rand(0, W), base: rand(50, Math.max(120, H * 0.6)), y: 0, s: rand(22, 34), vx: d * rand(70, 150), ph: rand(0, 6.28), amp: rand(15, 40) }); }
+                        for (i = 0; i < 4; i++) { parts.push({ k: 'ghost', x: rand(0, W), y: rand(0, H), s: rand(34, 50), ph: rand(0, 6.28), vy: rand(14, 28) }); }
+                        for (i = 0; i < 3; i++) { parts.push({ k: 'spider', x: i === 0 ? rand(20, 80) : rand(W - 120, W - 20) * (i === 2 ? 0.55 : 1), base: rand(70, 190), amp: rand(30, 70), s: rand(20, 26), ph: rand(0, 6.28) }); }
+                        for (i = 0; i < 5; i++) { eyes.push({ x: rand(20, W - 20), y: rand(H * 0.3, H - 30), per: rand(6, 12), off: rand(0, 12) }); }
+                    }
+                }
+
+                function emoji(ch, x, y, size, rot, alpha, sx, sy) {
+                    ctx.save();
+                    ctx.translate(x, y);
+                    if (rot) { ctx.rotate(rot); }
+                    if (sx !== undefined) { ctx.scale(sx, sy); }
+                    ctx.globalAlpha = alpha === undefined ? 1 : alpha;
+                    ctx.font = Math.round(size) + 'px ' + EMOJI_FONT;
+                    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                    ctx.fillText(ch, 0, 0);
+                    ctx.restore();
+                }
+
+                function frame(ts) {
+                    raf = requestAnimationFrame(frame);
+                    var dt = Math.min(0.05, (ts - last) / 1000 || 0);
+                    last = ts; time += dt;
+                    ctx.clearRect(0, 0, W, H);
+                    var i, p, k;
+                    for (i = 0; i < stars.length; i++) {
+                        p = stars[i];
+                        ctx.save(); ctx.globalAlpha = 0.25 + 0.75 * Math.abs(Math.sin(time * p.sp + p.ph));
+                        ctx.fillStyle = '#ffd43b'; ctx.font = p.s + 'px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                        ctx.fillText('✦', p.x, p.y); ctx.restore();
+                    }
+                    for (i = 0; i < parts.length; i++) {
+                        p = parts[i]; k = p.k;
+                        if (k === 'snow') {
+                            p.y += (24 + p.r * 14) * dt; p.x += Math.sin(time * 0.8 + p.ph) * p.amp * dt;
+                            if (p.y > H + 8) { p.y = -8; p.x = rand(0, W); }
+                            if (p.x > W + 8) { p.x = -8; } else if (p.x < -8) { p.x = W + 8; }
+                            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fillStyle = p.c === 2 ? c2 : c1; ctx.globalAlpha = 0.9; ctx.fill(); ctx.globalAlpha = 1;
+                        } else if (k === 'petal') {
+                            p.y += (38 + p.r * 3) * dt; p.x += (18 + Math.sin(time * 1.1 + p.ph) * 30) * dt; p.rot += p.vr * dt;
+                            if (p.y > H + 14) { p.y = -14; p.x = rand(-40, W); }
+                            if (p.x > W + 14) { p.x = -14; }
+                            ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.globalAlpha = 0.85; ctx.fillStyle = p.c === 2 ? c2 : c1;
+                            ctx.beginPath(); ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, 6.2832); ctx.fill(); ctx.restore();
+                        } else if (k === 'pollen') {
+                            p.y -= (10 + p.r * 4) * dt; p.x += Math.sin(time * 0.9 + p.ph) * 22 * dt;
+                            if (p.y < -10) { p.y = H + 10; p.x = rand(0, W); }
+                            var a = 0.35 + 0.65 * Math.abs(Math.sin(time * p.sp + p.ph));
+                            ctx.fillStyle = p.c === 2 ? c2 : c1;
+                            ctx.globalAlpha = a * 0.25; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 3, 0, 6.2832); ctx.fill();
+                            ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill(); ctx.globalAlpha = 1;
+                        } else if (k === 'bfly') {
+                            p.x += p.vx * dt; if (p.x > W + 30) { p.x = -30; }
+                            p.y = p.base + Math.sin(time * 1.3 + p.ph) * p.amp;
+                            emoji('🦋', p.x, p.y, p.s, 0, 0.95, 0.35 + 0.65 * Math.abs(Math.sin(time * 9 + p.ph)), 1);
+                        } else if (k === 'leaf') {
+                            p.y += (45 + p.s) * dt; p.x += Math.sin(time * 0.9 + p.ph) * 38 * dt + 10 * dt; p.rot += p.vr * dt;
+                            if (p.y > H + 30) { p.y = -30; p.x = rand(0, W); }
+                            if (p.x > W + 30) { p.x = -30; } else if (p.x < -30) { p.x = W + 30; }
+                            emoji(p.e, p.x, p.y, p.s, p.rot, 0.92);
+                        } else if (k === 'bat') {
+                            p.x += p.vx * dt; if (p.vx > 0 && p.x > W + 40) { p.x = -40; } else if (p.vx < 0 && p.x < -40) { p.x = W + 40; }
+                            p.y = p.base + Math.sin(time * 1.6 + p.ph) * p.amp;
+                            emoji('🦇', p.x, p.y, p.s, 0, 0.95, (p.vx > 0 ? 1 : -1), 0.55 + 0.45 * Math.abs(Math.sin(time * 11 + p.ph)));
+                        } else if (k === 'ghost') {
+                            p.y -= p.vy * dt; p.x += Math.sin(time * 0.7 + p.ph) * 26 * dt;
+                            if (p.y < -60) { p.y = H + 60; p.x = rand(0, W); }
+                            emoji('👻', p.x, p.y, p.s, Math.sin(time + p.ph) * 0.15, 0.5);
+                        } else if (k === 'spider') {
+                            var len = p.base + Math.sin(time * 0.6 + p.ph) * p.amp;
+                            ctx.strokeStyle = 'rgba(220,220,230,.55)'; ctx.lineWidth = 1;
+                            ctx.beginPath(); ctx.moveTo(p.x, 0); ctx.lineTo(p.x, len); ctx.stroke();
+                            emoji('🕷️', p.x, len + p.s * 0.4, p.s, 0, 1);
+                        }
+                    }
+                    for (i = 0; i < eyes.length; i++) {
+                        p = eyes[i];
+                        var ph = ((time + p.off) % p.per) / p.per;
+                        var al = ph < 0.18 ? Math.sin(ph / 0.18 * Math.PI) : 0;
+                        if (al > 0.02) {
+                            ctx.save(); ctx.globalAlpha = al; ctx.fillStyle = '#ff2a2a'; ctx.shadowColor = '#ff2a2a'; ctx.shadowBlur = 10;
+                            ctx.beginPath(); ctx.ellipse(p.x - 8, p.y, 3.4, 2, -0.3, 0, 6.2832); ctx.fill();
+                            ctx.beginPath(); ctx.ellipse(p.x + 8, p.y, 3.4, 2, 0.3, 0, 6.2832); ctx.fill(); ctx.restore();
+                        }
+                    }
+                }
+
+                function readColors() { c1 = cssVar('--fx1') || '#fff'; c2 = cssVar('--fx2') || '#fff'; }
+                function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+                function setSeason(name) {
+                    season = name; stop(); resize(); lastW = window.innerWidth; readColors(); build();
+                    ctx.clearRect(0, 0, W, H);
+                    if (reduceMotion || !parts.length && !stars.length && !eyes.length) { return; }
+                    last = performance.now(); raf = requestAnimationFrame(frame);
+                }
+                return { setSeason: setSeason, readColors: readColors };
+            })();
+
+            /* ================= ИГРА ================= */
+            var game = (function() {
+                var section = document.getElementById('game');
+                var cv = document.getElementById('gameCanvas');
+                var g = cv.getContext('2d');
+                var W = 800, H = 260, GROUND = 212, PX = 60;
+                var dpr = Math.min(window.devicePixelRatio || 1, 2);
+                cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                var exts = ['jpg', 'jpeg', 'png'];
+                var sprites = { 1: { ok: false }, 2: { ok: false }, 3: { ok: false } };
+                function load(n, i) {
+                    if (i >= exts.length) { return; }
+                    var im = new Image();
+                    im.onload = function() { sprites[n].img = im; sprites[n].ok = true; if (!raf) { draw(0); } };
+                    im.onerror = function() { load(n, i + 1); };
+                    im.src = 'game/' + n + '.' + exts[i];
+                }
+                load(1, 0); load(2, 0); load(3, 0);
+
+                var col = { text: '#000', text2: '#555', accent: '#c00', border: '#ccc', bg: '#fff' };
+                var skyEmoji = '☁️';
+                function refreshColors() {
+                    col.text = cssVar('--text-primary'); col.text2 = cssVar('--text-secondary');
+                    col.accent = cssVar('--accent'); col.border = cssVar('--border'); col.bg = cssVar('--bg-secondary');
+                    var m = { newyear: '❄️', winter: '❄️', spring: '🌸', summer: '☁️', autumn: '🍂', halloween: '🦇' };
+                    skyEmoji = m[body.getAttribute('data-season')] || '☁️';
+                    if (!raf) { draw(0); }
+                }
+
+                var state = 'idle', active = false, raf = 0, last = 0;
+                var pl, obs, speed, score, dist, nextGap, gOff, sky, duck = false, deadAt = 0;
+                var hi = parseInt(store('dinoHi') || '0', 10) || 0;
+
+                function reset() {
+                    pl = { y: 0, vy: 0 }; obs = []; speed = 340; score = 0; dist = 0; nextGap = 520; gOff = 0;
+                    sky = [];
+                    for (var i = 0; i < 4; i++) { sky.push({ x: rand(0, W), y: rand(22, 110), s: rand(22, 32), v: rand(0.12, 0.3) }); }
+                }
+                reset();
+
+                function playerBox() {
+                    var ducking = duck && pl.y === 0;
+                    var w = ducking ? 64 : 52, h = ducking ? 34 : 52;
+                    return { x: PX, y: GROUND - h - pl.y, w: w, h: h };
+                }
+                function jump() {
+                    var now = performance.now();
+                    if (state === 'idle') { state = 'running'; }
+                    else if (state === 'over') { if (now - deadAt < 350) { return; } reset(); state = 'running'; }
+                    if (state === 'running' && pl.y === 0) { pl.vy = 860; }
+                }
+                function spawn() {
+                    var flyer = score > 200 && Math.random() < 0.35;
+                    if (flyer) {
+                        obs.push({ t: 'fly', n: 3, x: W + 20, w: 46, h: 46, up: Math.random() < 0.55 ? 40 : 6, ph: rand(0, 6) });
+                    } else {
+                        var h = rand(48, 68);
+                        obs.push({ t: 'cactus', n: 2, x: W + 20, w: h * 0.72, h: h, up: 0, ph: 0 });
+                    }
+                }
+                function hit(a, b) { var p = 7; return a.x + p < b.x + b.w - p && a.x + a.w - p > b.x + p && a.y + p < b.y + b.h - p && a.y + a.h - p > b.y + p; }
+                function obsBox(o) { var bob = o.t === 'fly' ? Math.sin(time * 5 + o.ph) * 4 : 0; return { x: o.x, y: GROUND - o.h - o.up - bob, w: o.w, h: o.h }; }
+
+                var time = 0;
+                function update(dt) {
+                    var gr = 2700 * ((duck && pl.y > 0) ? 2.2 : 1);
+                    if (pl.y > 0 || pl.vy > 0) {
+                        pl.vy -= gr * dt; pl.y += pl.vy * dt;
+                        if (pl.y <= 0) { pl.y = 0; pl.vy = 0; }
+                    }
+                    score += speed * dt * 0.02;
+                    speed = Math.min(700, 340 + score * 0.5);
+                    gOff += speed * dt;
+                    dist += speed * dt;
+                    if (dist >= nextGap) { spawn(); dist = 0; nextGap = rand(380, 620) + speed * 0.55; }
+                    var pb = playerBox();
+                    for (var i = obs.length - 1; i >= 0; i--) {
+                        var o = obs[i]; o.x -= speed * dt;
+                        if (o.x + o.w < -10) { obs.splice(i, 1); continue; }
+                        if (hit(pb, obsBox(o))) { die(); return; }
+                    }
+                }
+                function die() {
+                    state = 'over'; deadAt = performance.now();
+                    var sc = Math.floor(score);
+                    if (sc > hi) { hi = sc; store('dinoHi', String(hi)); }
+                }
+
+                function rr(x, y, w, h, r) {
+                    g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+                }
+                function sprite(n, x, y, w, h, em) {
+                    var s = sprites[n];
+                    if (s.ok) {
+                        g.save(); rr(x, y, w, h, 10); g.clip();
+                        var iw = s.img.naturalWidth, ih = s.img.naturalHeight, sc = Math.max(w / iw, h / ih), sw = w / sc, sh = h / sc;
+                        g.drawImage(s.img, (iw - sw) / 2, (ih - sh) / 2, sw, sh, x, y, w, h);
+                        g.restore();
+                        g.lineWidth = 2.5; g.strokeStyle = col.accent; rr(x, y, w, h, 10); g.stroke();
+                    } else {
+                        g.font = Math.round(Math.min(w, h) * 0.95) + 'px ' + EMOJI_FONT; g.textAlign = 'center'; g.textBaseline = 'middle';
+                        g.fillStyle = col.text; g.fillText(em, x + w / 2, y + h / 2 + 2);
+                    }
+                }
+                function pad(n) { return ('00000' + n).slice(-5); }
+
+                function draw() {
+                    g.clearRect(0, 0, W, H);
+                    g.fillStyle = col.bg; rr(0, 0, W, H, 12); g.fill();
+                    g.globalAlpha = 0.55; g.font = '26px ' + EMOJI_FONT; g.textAlign = 'center'; g.textBaseline = 'middle';
+                    for (var i = 0; i < sky.length; i++) { g.font = sky[i].s + 'px ' + EMOJI_FONT; g.fillText(skyEmoji, sky[i].x, sky[i].y); }
+                    g.globalAlpha = 1;
+                    g.strokeStyle = col.text2; g.lineWidth = 2; g.beginPath(); g.moveTo(0, GROUND + 1); g.lineTo(W, GROUND + 1); g.stroke();
+                    g.fillStyle = col.border;
+                    var off = gOff % 80;
+                    for (var x = -off, k = 0; x < W; x += 40, k++) { g.fillRect(x, GROUND + 12 + (k % 2) * 8, k % 3 === 0 ? 16 : 7, 3); }
+                    for (var j = 0; j < obs.length; j++) {
+                        var o = obs[j], b = obsBox(o);
+                        sprite(o.n, b.x, b.y, b.w, b.h, o.t === 'fly' ? '🦅' : '🌵');
+                    }
+                    var pb = playerBox();
+                    sprite(1, pb.x, pb.y, pb.w, pb.h, '🦖');
+                    g.textBaseline = 'alphabetic'; g.textAlign = 'right'; g.font = '700 18px monospace';
+                    g.fillStyle = col.text2; g.fillText('HI ' + pad(hi), W - 120, 30);
+                    g.fillStyle = col.text; g.fillText(pad(Math.floor(score)), W - 20, 30);
+                    g.textAlign = 'center';
+                    if (state === 'idle') {
+                        g.fillStyle = col.text; g.font = '700 22px sans-serif'; g.fillText('Нажми пробел или тапни, чтобы бежать', W / 2, 110);
+                    } else if (state === 'over') {
+                        g.fillStyle = col.accent; g.font = '800 34px sans-serif'; g.fillText('Игра окончена', W / 2, 100);
+                        g.fillStyle = col.text; g.font = '600 18px sans-serif'; g.fillText('Ещё раз — пробел или тап', W / 2, 134);
+                    }
+                }
+
+                function frame(ts) {
+                    raf = requestAnimationFrame(frame);
+                    var dt = Math.min(0.05, (ts - last) / 1000 || 0); last = ts; time += dt;
+                    if (state === 'running') { update(dt); }
+                    var sv = state === 'running' ? speed : 90;
+                    for (var i = 0; i < sky.length; i++) { sky[i].x -= sv * sky[i].v * dt; if (sky[i].x < -40) { sky[i].x = W + 40; sky[i].y = rand(22, 110); } }
+                    draw();
+                }
+                function setActive(on) {
+                    active = on;
+                    if (on) { refreshColors(); if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+                    else { if (raf) { cancelAnimationFrame(raf); raf = 0; } if (state === 'running') { reset(); state = 'idle'; } duck = false; }
+                }
+
+                document.addEventListener('keydown', function(e) {
+                    if (!active) { return; }
+                    var t = e.target && e.target.tagName;
+                    if (t === 'SELECT' || t === 'INPUT' || t === 'TEXTAREA') { return; }
+                    var key = e.key;
+                    if (key === ' ' || key === 'ArrowUp' || key === 'w' || key === 'W') { e.preventDefault(); if (!e.repeat) { jump(); } }
+                    else if (key === 'ArrowDown' || key === 's' || key === 'S') { e.preventDefault(); duck = true; }
+                });
+                document.addEventListener('keyup', function(e) {
+                    if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') { duck = false; }
+                });
+                cv.addEventListener('pointerdown', function(e) { e.preventDefault(); jump(); });
+                var jb = document.getElementById('jumpBtn'), db = document.getElementById('duckBtn');
+                jb.addEventListener('pointerdown', function(e) { e.preventDefault(); jump(); });
+                db.addEventListener('pointerdown', function(e) { e.preventDefault(); duck = true; });
+                ['pointerup', 'pointercancel', 'pointerleave'].forEach(function(ev) { db.addEventListener(ev, function() { duck = false; }); });
+
+                return { setActive: setActive, refreshColors: refreshColors };
+            })();
+
+            /* ================= СЕЗОНЫ ================= */
+            function autoSeason(d) {
+                var m = d.getMonth(), day = d.getDate();
+                if (m === 11 || m === 0) { return 'newyear'; }
+                if (m === 1) { return 'winter'; }
+                if (m >= 2 && m <= 4) { return 'spring'; }
+                if (m >= 5 && m <= 7) { return 'summer'; }
+                if ((m === 9 && day >= 15) || (m === 10 && day === 1)) { return 'halloween'; }
+                return 'autumn';
+            }
+            function bannerText(s) {
+                var d = new Date();
+                if (s === 'newyear') {
+                    if (d.getMonth() === 11) {
+                        var left = Math.ceil((new Date(d.getFullYear() + 1, 0, 1) - d) / 86400000);
+                        return '🎄 До Нового года ' + (left === 1 ? 'остался ' : 'осталось ') + left + ' ' + plural(left, 'день', 'дня', 'дней') + ' 🎁';
+                    }
+                    return d.getMonth() === 0 ? '🎉 С Новым годом! 🎄' : '🎄 Новогоднее настроение! 🎁';
+                }
+                return { winter: '❄️ Зимние вечера и горячий чай', spring: '🌸 Весна пришла!', summer: '☀️ Лето — время приключений', autumn: '🍁 Золотая осень', halloween: '🎃 Счастливого Хэллоуина… 👻' }[s] || '';
+            }
+            var mode = store('season') || 'auto';
+            if (!/^(auto|newyear|winter|spring|summer|autumn|halloween)$/.test(mode)) { mode = 'auto'; }
+
+            function updateThemeColor() {
+                var meta = document.querySelector('meta[name="theme-color"]');
+                if (meta) { meta.setAttribute('content', cssVar('--bg-primary') || '#ffffff'); }
+            }
+            function applySeason() {
+                var s = mode === 'auto' ? autoSeason(new Date()) : mode;
+                body.setAttribute('data-season', s);
+                seasonSelect.value = mode;
+                banner.textContent = bannerText(s);
+                banner.style.display = banner.textContent ? '' : 'none';
+                updateThemeColor();
+                fx.setSeason(s);
+                game.refreshColors();
+            }
+            seasonSelect.addEventListener('change', function() {
+                mode = seasonSelect.value; store('season', mode); applySeason();
+            });
+
+            /* ================= ТЕМА (светлая/тёмная) ================= */
+            function applyTheme(dark) {
+                body.classList.toggle('dark', dark);
+                themeToggle.textContent = dark ? '☀️' : '🌙';
+                updateThemeColor(); fx.readColors(); game.refreshColors();
             }
             themeToggle.addEventListener('click', function() {
-                document.body.classList.toggle('dark');
-                var isDark = document.body.classList.contains('dark');
-                themeToggle.textContent = isDark ? '☀️' : '🌙';
-                localStorage.setItem('theme', isDark ? 'dark' : 'light');
+                var dark = !body.classList.contains('dark');
+                applyTheme(dark); store('theme', dark ? 'dark' : 'light');
             });
-            const sections = document.querySelectorAll('.section');
-            const navLinks = document.querySelectorAll('nav a');
-            const menuBtn = document.getElementById('menuBtn');
-            const nav = document.getElementById('nav');
-            menuBtn.addEventListener('click', function() {
-                nav.classList.toggle('open');
+
+            /* ================= МЕНЮ ================= */
+            function setMenu(open) {
+                nav.classList.toggle('open', open);
+                menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                menuBtn.textContent = open ? '✕' : '☰';
+            }
+            menuBtn.addEventListener('click', function() { setMenu(!nav.classList.contains('open')); });
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { setMenu(false); } });
+            document.addEventListener('click', function(e) {
+                if (nav.classList.contains('open') && !nav.contains(e.target) && !menuBtn.contains(e.target)) { setMenu(false); }
             });
-            navLinks.forEach(function(link) {
+            window.addEventListener('resize', function() { if (window.innerWidth > 768) { setMenu(false); } });
+
+            /* ================= РАЗДЕЛЫ ================= */
+            var titles = {
+                bio: 'Игорь Шумков — Биография',
+                career: 'Игорь Шумков — Карьера',
+                friends: 'Игорь Шумков — Друзья',
+                family: 'Игорь Шумков — Семья',
+                photos: 'Игорь Шумков — Фотографии',
+                game: 'Игорь Шумков — Игра'
+            };
+            function switchSection(id, scrollTop) {
+                if (!document.getElementById(id)) { id = 'bio'; }
+                sections.forEach(function(sec) { sec.classList.toggle('active', sec.id === id); });
+                navLinks.forEach(function(link) { link.classList.toggle('active', link.getAttribute('data-section') === id); });
+                document.title = titles[id] || 'Игорь Шумков';
+                game.setActive(id === 'game');
+                if (scrollTop) { window.scrollTo(0, 0); }
+            }
+            sectionLinks.forEach(function(link) {
                 link.addEventListener('click', function(e) {
                     e.preventDefault();
-                    nav.classList.remove('open');
-                    var sectionId = link.getAttribute('data-section');
-                    switchSection(sectionId);
-                    history.pushState(null, '', '#' + sectionId);
+                    var id = link.getAttribute('data-section');
+                    setMenu(false);
+                    switchSection(id, true);
+                    if (window.location.hash !== '#' + id) { history.pushState(null, '', '#' + id); }
                 });
             });
-            function switchSection(id) {
-                sections.forEach(function(s) { s.classList.remove('active'); });
-                var target = document.getElementById(id);
-                if (target) { target.classList.add('active'); }
-                navLinks.forEach(function(link) {
-                    link.classList.toggle('active', link.getAttribute('data-section') === id);
-                });
-                var titles = {
-                    bio: 'Игорь Шумков — Биография',
-                    career: 'Игорь Шумков — Карьера',
-                    friends: 'Игорь Шумков — Друзья',
-                    family: 'Игорь Шумков — Семья',
-                    photos: 'Игорь Шумков — Фотографии'
-                };
-                document.title = titles[id] || 'Игорь Шумков';
-            }
-            function handleHash() {
-                var hash = window.location.hash.replace('#', '');
-                if (hash && document.getElementById(hash)) { switchSection(hash); }
-                else { switchSection('bio'); }
-            }
+            function handleHash() { switchSection(window.location.hash.replace('#', ''), false); }
             window.addEventListener('popstate', handleHash);
-            handleHash();
-            function updateAge() {
-                var birthDate = new Date(2006, 1, 26);
-                var now = new Date();
-                var age = now.getFullYear() - birthDate.getFullYear();
-                var monthDiff = now.getMonth() - birthDate.getMonth();
-                if (monthDiff < 0 || (monthDiff === 0 && now.getDate() < birthDate.getDate())) { age--; }
-                var counter = document.getElementById('ageCounter');
-                if (counter) { counter.textContent = age + ' лет'; }
+            window.addEventListener('hashchange', handleHash);
+
+            /* ================= ФОТО-ЗАГЛУШКИ ================= */
+            function fallback(img) {
+                var box = document.createElement('div');
+                box.className = 'placeholder';
+                var isHero = !!img.closest('.hero-photo');
+                box.innerHTML = '<div class="icon">' + (isHero ? '🎭' : '📷') + '</div><span>' + (isHero ? 'Фото' : (img.alt || 'Фото')) + '</span>';
+                img.replaceWith(box);
             }
-            updateAge();
+            document.querySelectorAll('img').forEach(function(img) {
+                img.addEventListener('error', function() { fallback(img); });
+                if (img.complete && img.naturalWidth === 0) { fallback(img); }
+            });
+
+            /* ================= ВОЗРАСТ ================= */
+            var birth = new Date(2006, 1, 26), now = new Date();
+            var age = now.getFullYear() - birth.getFullYear();
+            var mo = now.getMonth() - birth.getMonth();
+            if (mo < 0 || (mo === 0 && now.getDate() < birth.getDate())) { age--; }
+            var counter = document.getElementById('ageCounter');
+            if (counter) { counter.textContent = age + ' ' + plural(age, 'год', 'года', 'лет'); }
+
+            /* ================= ПОСТЫ ИЗ ВК ================= */
+            (function loadPosts() {
+                var box = document.getElementById('vkPosts');
+                var upd = document.getElementById('vkUpdated');
+                if (!box) { return; }
+                function esc(t) { return String(t).replace(/[&<>"']/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+                function formatText(t) {
+                    return esc(t).replace(/(https?:\/\/[^\s<]+)/g, function(u) {
+                        return '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + u + '</a>';
+                    }).replace(/\n/g, '<br>');
+                }
+                function empty(msg) { box.innerHTML = '<div class="vk-empty">' + msg + '</div>'; }
+                function render(data) {
+                    var posts = (data && data.posts) || [];
+                    if (!posts.length) { empty('Постов пока нет. Загляните на <a href="https://vk.ru/honoredartist" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">страницу ВКонтакте</a>.'); return; }
+                    box.innerHTML = '';
+                    posts.forEach(function(p) {
+                        var card = document.createElement('article');
+                        card.className = 'vk-post';
+                        var html = '';
+                        var imgs = (p.images || []).slice(0, 4);
+                        if (imgs.length) {
+                            html += '<div class="vk-imgs n' + imgs.length + '">' + imgs.map(function(src) {
+                                return '<img src="' + esc(src) + '" alt="" loading="lazy" decoding="async">';
+                            }).join('') + '</div>';
+                        }
+                        var d = new Date(p.date * 1000);
+                        var date = d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+                        var tags = (p.pinned ? '<span class="tag">📌 Закреплено</span>' : '') + (p.repost ? '<span class="tag">↻ Репост</span>' : '') + (p.video ? '<span class="tag">▶ Видео</span>' : '');
+                        html += '<div class="vk-body"><div class="vk-meta"><span>' + esc(date) + '</span>' + tags + '</div>';
+                        if (p.text) { html += '<div class="vk-text">' + formatText(p.text) + '</div>'; }
+                        html += '<a class="vk-open" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">Читать во ВК →</a></div>';
+                        card.innerHTML = html;
+                        // битая картинка — просто убираем
+                        card.querySelectorAll('img').forEach(function(im) { im.addEventListener('error', function() { im.remove(); }); });
+                        // длинный текст сворачиваем
+                        var tx = card.querySelector('.vk-text');
+                        if (tx && p.text.length > 320) {
+                            tx.classList.add('clamp');
+                            var btn = document.createElement('button');
+                            btn.type = 'button'; btn.className = 'vk-more'; btn.textContent = 'Показать полностью';
+                            btn.addEventListener('click', function() {
+                                var open = tx.classList.toggle('clamp');
+                                btn.textContent = open ? 'Показать полностью' : 'Свернуть';
+                            });
+                            tx.insertAdjacentElement('afterend', btn);
+                        }
+                        box.appendChild(card);
+                    });
+                    if (data.updated) {
+                        var u = new Date(data.updated);
+                        upd.textContent = 'Обновлено: ' + u.toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+                    }
+                }
+                empty('Загружаю посты…');
+                fetch('posts.json', { cache: 'no-cache' })
+                    .then(function(r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
+                    .then(render)
+                    .catch(function() { empty('Не удалось загрузить посты. Они всегда доступны на <a href="https://vk.ru/honoredartist" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">странице ВКонтакте</a>.'); });
+            })();
+
+            /* ================= СТАРТ ================= */
+            applyTheme(store('theme') === 'dark');
+            applySeason();
+            handleHash();
         })();
     </script>
 </body>
