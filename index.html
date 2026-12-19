@@ -139,6 +139,11 @@
         .person-card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 10px 36px var(--shadow); }
         .person-card .photo-placeholder { width: 100px; height: 100px; border-radius: 50%; background: var(--placeholder-bg); margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-size: 36px; color: var(--placeholder-text); transition: all 0.4s ease; border: 3px solid transparent; }
         .person-card:hover .photo-placeholder { border-color: var(--accent); transform: scale(1.05); }
+        .person-card .photo-placeholder.has-photo { width: 140px; height: 140px; overflow: hidden; border: 3px solid var(--border); }
+        .person-card .photo-placeholder.has-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+        .family-photo { margin: 40px auto 0; max-width: 900px; }
+        .family-photo img { width: 100%; height: auto; max-height: 75vh; object-fit: cover; border-radius: 20px; border: 1px solid var(--border); box-shadow: 0 8px 30px var(--shadow); }
+        .family-photo figcaption { text-align: center; color: var(--text-secondary); font-size: 14px; margin-top: 10px; }
         .person-card h4 { font-size: 16px; margin-bottom: 4px; }
         .person-card p { font-size: 13px; color: var(--text-secondary); }
         .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; margin-top: 32px; }
@@ -256,6 +261,9 @@
         .vk-open { margin-top: auto; color: var(--accent); font-weight: 600; font-size: 14px; text-decoration: none; }
         .vk-open:hover { text-decoration: underline; }
         .vk-empty { color: var(--text-secondary); padding: 24px; border: 1px dashed var(--border); border-radius: 16px; text-align: center; margin-top: 8px; }
+        .vk-empty p { margin: 8px 0; }
+        .vk-empty .vk-steps { text-align: left; max-width: 640px; margin: 12px auto; padding-left: 22px; }
+        .vk-empty .vk-steps li { margin: 6px 0; }
         .vk-updated { font-size: 12px; color: var(--text-secondary); margin-top: 16px; text-align: right; }
         @media (max-width: 480px) { .vk-list { grid-template-columns: 1fr; } }
 
@@ -299,31 +307,20 @@
                 <div class="hero-text">
                     <h1>Игорь <span>Шумков</span></h1>
                     <div class="subtitle">Будущий актёр театра и кино</div>
-                    <p>
-                        Студент ЕГТИ (Екатеринбургского государственного театрального института).
-                        Вдохновляется искусством, живёт сценой и стремится покорять сердца зрителей.
-                    </p>
+                    <p>Студент ЕГТИ (Екатеринбургского государственного театрального института).</p>
                     <div class="age-counter" id="ageCounter">20 лет</div>
                 </div>
             </div>
             <h2 class="section-title">О <span>себе</span></h2>
-            <p class="section-desc">Краткая биография и важные этапы жизни</p>
+            <p class="section-desc">Коротко о главном</p>
             <div class="bio-grid">
                 <div class="bio-card">
-                    <h3>🎭 Детство</h3>
-                    <p>Родился и вырос в России. С ранних лет проявлял интерес к творчеству: участвовал в школьных спектаклях, пел в хоре, посещал театральную студию. Уже тогда было понятно — его призвание — сцена.</p>
-                </div>
-                <div class="bio-card">
                     <h3>🎓 Образование</h3>
-                    <p>После школы поступил в Екатеринбургский государственный театральный институт (ЕГТИ). С каждым днём открывает новые грани актёрского мастерства, работает над голосом, пластикой и сценическим движением.</p>
+                    <p>Студент Екатеринбургского государственного театрального института (ЕГТИ).</p>
                 </div>
                 <div class="bio-card">
-                    <h3>⭐ Интересы</h3>
-                    <p>Помимо театра увлекается кино, музыкой, современным искусством. Любит читать классическую и современную драматургию, следит за новыми постановками и фестивалями.</p>
-                </div>
-                <div class="bio-card">
-                    <h3>🎯 Цель</h3>
-                    <p>Стать профессиональным актёром, играть в ведущих театрах страны и сниматься в кино. Мечтает создавать глубокие, запоминающиеся образы.</p>
+                    <h3>📱 ВКонтакте</h3>
+                    <p>Новости, анонсы и фотографии — на <a href="https://vk.ru/honoredartist" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">странице ВКонтакте</a>.</p>
                 </div>
             </div>
             <div class="vk-head">
@@ -337,32 +334,11 @@
 <!-- КАРЬЕРА -->
         <section id="career" class="section">
             <h2 class="section-title"><span>Карьера</span></h2>
-            <p class="section-desc">Путь в профессии — от первых шагов до первых успехов</p>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="year">2018 — 2020</div>
-                    <h3>Первые шаги</h3>
-                    <p>Посещение театральной студии, участие в школьных постановках. Первые роли в спектаклях местного ДК.</p>
-                </div>
-                <div class="timeline-item">
-                    <div class="year">2021 — 2022</div>
-                    <h3>Поступление в ЕГТИ</h3>
-                    <p>Успешно сдал вступительные испытания и стал студентом ЕГТИ. Начало профессионального обучения.</p>
-                </div>
-                <div class="timeline-item">
-                    <div class="year">2023</div>
-                    <h3>Учебные спектакли</h3>
-                    <p>Участие в курсовых работах и учебных спектаклях. Первые отзывы от педагогов и зрителей.</p>
-                </div>
-                <div class="timeline-item">
-                    <div class="year">2024</div>
-                    <h3>Первые проекты</h3>
-                    <p>Участие в театральных фестивалях и конкурсах. Работа над дипломными спектаклями.</p>
-                </div>
-                <div class="timeline-item">
-                    <div class="year">2025 — ...</div>
-                    <h3>Будущие свершения</h3>
-                    <p>Окончание института, выход на профессиональную сцену, съёмки в кино.</p>
+            <p class="section-desc">Роли, спектакли и проекты</p>
+            <div class="bio-grid">
+                <div class="bio-card">
+                    <h3>🎭 Скоро здесь появится</h3>
+                    <p>Раздел пополняется. Актуальные новости о работах и проектах — на <a href="https://vk.ru/honoredartist" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">странице ВКонтакте</a>.</p>
                 </div>
             </div>
         </section>
@@ -372,24 +348,9 @@
             <p class="section-desc">Близкие люди, которые всегда рядом</p>
             <div class="people-grid">
                 <div class="person-card">
-                    <div class="photo-placeholder">👤</div>
-                    <h4>Имя Друга</h4>
-                    <p>Описание / роль в жизни</p>
-                </div>
-                <div class="person-card">
-                    <div class="photo-placeholder">👤</div>
-                    <h4>Имя Друга</h4>
-                    <p>Описание / роль в жизни</p>
-                </div>
-                <div class="person-card">
-                    <div class="photo-placeholder">👤</div>
-                    <h4>Имя Друга</h4>
-                    <p>Описание / роль в жизни</p>
-                </div>
-                <div class="person-card">
-                    <div class="photo-placeholder">👤</div>
-                    <h4>Имя Друга</h4>
-                    <p>Описание / роль в жизни</p>
+                    <div class="photo-placeholder has-photo" data-emoji="👤"><img src="photos/Samardakevich_Anton.jpg" alt="Антон Самардакевич" loading="lazy" decoding="async"></div>
+                    <h4>Антон Самардакевич</h4>
+                    <p>Друг</p>
                 </div>
             </div>
         </section>
@@ -399,26 +360,15 @@
             <p class="section-desc">Самые родные и близкие люди</p>
             <div class="people-grid">
                 <div class="person-card">
-                    <div class="photo-placeholder">👩</div>
-                    <h4>Мама</h4>
-                    <p>Имя мамы</p>
-                </div>
-                <div class="person-card">
-                    <div class="photo-placeholder">👨</div>
-                    <h4>Папа</h4>
-                    <p>Имя папы</p>
-                </div>
-                <div class="person-card">
-                    <div class="photo-placeholder">👫</div>
-                    <h4>Брат / Сестра</h4>
-                    <p>Имя брата или сестры</p>
-                </div>
-                <div class="person-card">
-                    <div class="photo-placeholder">🐾</div>
-                    <h4>Питомец</h4>
-                    <p>Имя питомца (если есть)</p>
+                    <div class="photo-placeholder has-photo" data-emoji="👩"><img src="photos/Svetlana_Martynova.jpg" alt="Светлана Мартынова" loading="lazy" decoding="async"></div>
+                    <h4>Светлана Мартынова</h4>
+                    <p>Мама</p>
                 </div>
             </div>
+            <figure class="family-photo">
+                <img src="photos/family.jpg" alt="Семья" loading="lazy" decoding="async">
+                <figcaption>Семья</figcaption>
+            </figure>
         </section>
         <!-- ФОТОГРАФИИ -->
         <section id="photos" class="section">
@@ -646,14 +596,32 @@
                 var dpr = Math.min(window.devicePixelRatio || 1, 2);
                 cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-                var exts = ['jpg', 'jpeg', 'png'];
+                var exts = ['jpg', 'jpeg', 'png', 'JPG', 'JPEG', 'PNG'];
+                var dirs = ['game/', 'photos/', ''];
+                var cands = [];
+                dirs.forEach(function(d) { exts.forEach(function(e) { cands.push([d, e]); }); });
                 var sprites = { 1: { ok: false }, 2: { ok: false }, 3: { ok: false } };
                 function load(n, i) {
-                    if (i >= exts.length) { return; }
+                    if (i >= cands.length) { return; }
                     var im = new Image();
-                    im.onload = function() { sprites[n].img = im; sprites[n].ok = true; if (!raf) { draw(0); } };
+                    im.onload = function() { sprites[n].img = im; sprites[n].ok = true; sprites[n].cut = true; if (!raf) { draw(0); } };
                     im.onerror = function() { load(n, i + 1); };
-                    im.src = 'game/' + n + '.' + exts[i];
+                    im.src = cands[i][0] + n + '.' + cands[i][1];
+                }
+                // PNG с прозрачным фоном (вырезанный силуэт) рисуем без рамки и без обрезки
+                function hasAlpha(im) {
+                    try {
+                        var c = document.createElement('canvas'); c.width = 32; c.height = 32;
+                        var x = c.getContext('2d'); x.drawImage(im, 0, 0, 32, 32);
+                        var d = x.getImageData(0, 0, 32, 32).data;
+                        for (var i = 3; i < d.length; i += 4) { if (d[i] < 200) { return true; } }
+                    } catch (e) { }
+                    return false;
+                }
+                function wFor(n, h, dflt) {
+                    var sp = sprites[n];
+                    if (sp.ok && sp.cut) { return clamp(h * sp.img.naturalWidth / sp.img.naturalHeight, h * 0.3, h * 1.6); }
+                    return dflt;
                 }
                 load(1, 0); load(2, 0); load(3, 0);
 
@@ -680,7 +648,7 @@
 
                 function playerBox() {
                     var ducking = duck && pl.y === 0;
-                    var w = ducking ? 64 : 52, h = ducking ? 34 : 52;
+                    var h = ducking ? 38 : 58, w = wFor(1, h, ducking ? 72 : 58);
                     return { x: PX, y: GROUND - h - pl.y, w: w, h: h };
                 }
                 function jump() {
@@ -692,10 +660,10 @@
                 function spawn() {
                     var flyer = score > 200 && Math.random() < 0.35;
                     if (flyer) {
-                        obs.push({ t: 'fly', n: 3, x: W + 20, w: 46, h: 46, up: Math.random() < 0.55 ? 40 : 6, ph: rand(0, 6) });
+                        obs.push({ t: 'fly', n: 3, x: W + 20, w: wFor(3, 56, 56), h: 56, up: Math.random() < 0.55 ? 46 : 6, ph: rand(0, 6) });
                     } else {
-                        var h = rand(48, 68);
-                        obs.push({ t: 'cactus', n: 2, x: W + 20, w: h * 0.72, h: h, up: 0, ph: 0 });
+                        var h = rand(54, 78);
+                        obs.push({ t: 'cactus', n: 2, x: W + 20, w: wFor(2, h, h * 0.8), h: h, up: 0, ph: 0 });
                     }
                 }
                 function hit(a, b) { var p = 7; return a.x + p < b.x + b.w - p && a.x + a.w - p > b.x + p && a.y + p < b.y + b.h - p && a.y + a.h - p > b.y + p; }
@@ -731,12 +699,16 @@
                 }
                 function sprite(n, x, y, w, h, em) {
                     var s = sprites[n];
-                    if (s.ok) {
+                    if (s.ok && s.cut) {
+                        var k = Math.min(w / s.img.naturalWidth, h / s.img.naturalHeight);
+                        var dw = s.img.naturalWidth * k, dh = s.img.naturalHeight * k;
+                        g.drawImage(s.img, x + (w - dw) / 2, y + h - dh, dw, dh);
+                    } else if (s.ok) {
                         g.save(); rr(x, y, w, h, 10); g.clip();
                         var iw = s.img.naturalWidth, ih = s.img.naturalHeight, sc = Math.max(w / iw, h / ih), sw = w / sc, sh = h / sc;
-                        g.drawImage(s.img, (iw - sw) / 2, (ih - sh) / 2, sw, sh, x, y, w, h);
+                        g.drawImage(s.img, (iw - sw) / 2, (ih - sh) * 0.25, sw, sh, x, y, w, h);
                         g.restore();
-                        g.lineWidth = 2.5; g.strokeStyle = col.accent; rr(x, y, w, h, 10); g.stroke();
+                        
                     } else {
                         g.font = Math.round(Math.min(w, h) * 0.95) + 'px ' + EMOJI_FONT; g.textAlign = 'center'; g.textBaseline = 'middle';
                         g.fillStyle = col.text; g.fillText(em, x + w / 2, y + h / 2 + 2);
@@ -904,6 +876,10 @@
 
             /* ================= ФОТО-ЗАГЛУШКИ ================= */
             function fallback(img) {
+                var fam = img.closest('.family-photo');
+                if (fam) { fam.remove(); return; }
+                var ph = img.closest('.photo-placeholder');
+                if (ph) { ph.classList.remove('has-photo'); ph.textContent = ph.getAttribute('data-emoji') || '👤'; return; }
                 var box = document.createElement('div');
                 box.className = 'placeholder';
                 var isHero = !!img.closest('.hero-photo');
@@ -937,7 +913,16 @@
                 function empty(msg) { box.innerHTML = '<div class="vk-empty">' + msg + '</div>'; }
                 function render(data) {
                     var posts = (data && data.posts) || [];
-                    if (!posts.length) { empty('Постов пока нет. Загляните на <a href="https://vk.ru/honoredartist" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">страницу ВКонтакте</a>.'); return; }
+                    if (!posts.length) {
+                        empty('<p><strong>Посты пока не загрузились.</strong> Чтобы они появились, на странице ВК нужно открыть стену:</p>' +
+                            '<ol class="vk-steps">' +
+                            '<li>Настройки → Приватность → блок «Прочее» → пункт «Каким пользователям интернета видна моя страница» → поставьте «Всем».</li>' +
+                            '<li>Там же, в блоке «Записи на странице», пункт «Кто видит записи на моей странице» → «Все пользователи».</li>' +
+                            '</ol>' +
+                            '<p>Не получилось — напишите мне (<strong>caram6a</strong>).</p>' +
+                            '<p>А пока посты можно читать на <a href="https://vk.ru/honoredartist" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">странице ВКонтакте</a>.</p>');
+                        return;
+                    }
                     box.innerHTML = '';
                     posts.forEach(function(p) {
                         var card = document.createElement('article');
