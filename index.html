@@ -259,8 +259,8 @@
         .vk-imgs.n2, .vk-imgs.n4 { grid-template-columns: 1fr 1fr; }
         .vk-imgs.n3 { grid-template-columns: 1fr 1fr; }
         .vk-imgs.n3 img:first-child { grid-column: 1 / -1; }
-        .vk-imgs img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; background: var(--placeholder-bg); }
-        .vk-imgs.n1 img { aspect-ratio: 16 / 10; }
+        .vk-imgs img { width: 100%; height: 100%; object-fit: contain; aspect-ratio: 1 / 1; background: var(--placeholder-bg); }
+        .vk-imgs.n1 img { aspect-ratio: auto; height: auto; max-height: 560px; }
         .vk-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; }
         .vk-meta { font-size: 13px; color: var(--text-secondary); display: flex; gap: 8px; flex-wrap: wrap; }
         .vk-meta .tag { color: var(--accent); font-weight: 600; }
@@ -988,39 +988,57 @@
 <canvas id="caps" aria-hidden="true" style="position:fixed;left:0;top:0;pointer-events:none;z-index:998"></canvas>
 <script>
 (function(){
-/* снежные шапки на фото и блоках */
-var cv=document.getElementById('caps'),c=cv.getContext('2d'),depth=new Map(),mx=-999,my=-999,prev=0;
+/* снег копится на фото, блоках и внизу экрана; убирается только там, где провели */
+var cv=document.getElementById('caps'),c=cv.getContext('2d'),piles=new Map(),floor={h:[]},prev=0,touch=null;
 var SEL='.hero-photo,.bio-card,.person-card,.gallery-item,.vk-post,.section-title';
+var STEP=6,TOP=34,BOTTOM=90,BRUSH=28;
 function size(){cv.width=innerWidth;cv.height=innerHeight;}
 addEventListener('resize',size);size();
-addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;});
-addEventListener('pointerdown',function(e){mx=e.clientX;my=e.clientY;});
+function point(e){var p=e.touches?e.touches[0]:e;touch={x:p.clientX,y:p.clientY};}
+addEventListener('pointermove',point);addEventListener('pointerdown',point);
+addEventListener('touchstart',point,{passive:true});addEventListener('touchmove',point,{passive:true});
+/* крупные и мелкие бугры разной ширины: от 0.2 до 1 */
+function drift(p){var v=0.6+0.28*Math.sin(p/31)+0.17*Math.sin(p/13.7+2)+0.06*Math.sin(p/6.1);return Math.max(0.2,Math.min(1,v));}
+function draw(store,x0,w,baseY,max,speed,dt,dark){
+ var n=Math.max(8,Math.ceil(w/STEP)),h=store.h,i,x=[],y=[];
+ if(store.seed===undefined)store.seed=Math.random()*100;
+ var k0=store.seed;
+ if(h.length!==n){h=store.h=Array.from({length:n+1},function(_,k){return h[k]||0;});}
+ for(i=0;i<=n;i++){
+  x[i]=x0+w*i/n;y[i]=baseY(x[i]);
+  var limit=max*Math.min(1,0.25+Math.min(i,n-i)/6)*drift(x[i]-x0+k0*37); /* края ниже, по длине горбы и ложбины */
+  if(h[i]<limit)h[i]=Math.min(limit,h[i]+speed*dt*(limit/max)*(0.6+Math.random()*0.8));
+  if(touch){
+   var dx=Math.abs(x[i]-touch.x);
+   if(dx<BRUSH&&touch.y>y[i]-max-20&&touch.y<y[i]+30)h[i]*=1-0.7*(1-dx/BRUSH);
+  }
+ }
+ for(i=1;i<n;i++)h[i]+=((h[i-1]+h[i+1])/2-h[i])*0.03;
+ c.beginPath();
+ for(i=0;i<=n;i++)c.lineTo(x[i],y[i]-h[i]);
+ for(i=n;i>=0;i--)c.lineTo(x[i],y[i]+Math.min(5,h[i]*0.3));
+ var g=c.createLinearGradient(0,Math.min.apply(null,y)-max,0,Math.max.apply(null,y)+5);
+ g.addColorStop(0,'#fff');g.addColorStop(0.55,dark?'#e8f1ff':'#f3f8ff');g.addColorStop(1,dark?'#a9c1e8':'#bfd4f2');
+ c.fillStyle=g;c.shadowColor='rgba(60,100,160,.55)';c.shadowBlur=5;c.shadowOffsetY=2;c.fill();
+}
 function frame(ts){
  requestAnimationFrame(frame);
  var dt=Math.min(0.05,(ts-prev)/1000||0);prev=ts;
  c.clearRect(0,0,cv.width,cv.height);
  var s=document.body.getAttribute('data-season');
- if(s!=='winter'&&s!=='newyear')return;
+ if(s!=='winter'&&s!=='newyear'){touch=null;return;}
  var dark=document.body.classList.contains('dark');
  document.querySelectorAll(SEL).forEach(function(el){
   var r=el.getBoundingClientRect();
   if(!r.width||r.bottom<0||r.top>innerHeight)return;
-  var d=Math.min(1,(depth.get(el)||0)+dt/20);
-  if(mx>r.left&&mx<r.right&&my>r.top-25&&my<r.top+45){d=0;mx=-999;}
-  depth.set(el,d);
-  if(d<0.03)return;
-  var h=16*d,i,t,x,y,pts=[],round=el.classList.contains('hero-photo');
-  for(i=0;i<=24;i++){
-   t=i/24;
-   if(round){var a=Math.PI*(1.17+0.66*t),R=r.width/2;x=r.left+R+Math.cos(a)*R;y=r.top+R+Math.sin(a)*R;}
-   else{x=r.left+8+(r.width-16)*t;y=r.top+2;}
-   pts.push([x,y,Math.sin(Math.PI*t)*h*(1+0.25*Math.sin(i*1.7))*(round?1.4:1)]);
-  }
-  c.beginPath();
-  pts.forEach(function(q){c.lineTo(q[0],q[1]-q[2]);});
-  for(i=24;i>=0;i--)c.lineTo(pts[i][0],pts[i][1]+pts[i][2]*0.35);
-  c.fillStyle=dark?'#e6f0ff':'#fff';c.shadowColor='rgba(60,100,160,.55)';c.shadowBlur=5;c.shadowOffsetY=2;c.fill();
+  var st=piles.get(el);if(!st){st={h:[]};piles.set(el,st);}
+  if(el.classList.contains('hero-photo')){ /* круглое фото: снег по дуге */
+   var R=r.width/2,cx=r.left+R;
+   draw(st,cx-R*0.85,R*1.7,function(x){return r.top+R-Math.sqrt(R*R-(x-cx)*(x-cx))+3;},TOP*1.3,1.8,dt,dark);
+  }else draw(st,r.left+6,r.width-12,function(){return r.top+2;},TOP,1.5,dt,dark);
  });
+ draw(floor,0,cv.width,function(){return innerHeight;},BOTTOM,2.5,dt,dark);
+ touch=null;
 }
 requestAnimationFrame(frame);
 })();
